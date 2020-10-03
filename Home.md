@@ -10,6 +10,7 @@
 
 ### 트리
 #### [21. 트리의 구현과 순회](https://github.com//qkrwltn8976/algorithm/wiki/트리의-구현과-순회)
+#### [22. 이진 검색 트리](https://github.com//qkrwltn8976/algorithm/wiki/이진-검색-트리)
 
 
 
