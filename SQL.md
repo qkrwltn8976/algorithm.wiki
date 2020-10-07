@@ -105,3 +105,33 @@ ORDER BY I.DATETIME
 ```
 
 
+### 와일드카드
+%: 여러 문자   
+_: 한개의 문자  
+
+```
+SELECT ANIMAL_ID, NAME
+FROM ANIMAL_INS
+WHERE NAME LIKE "%EL%" AND ANIMAL_TYPE = "Dog"
+ORDER BY NAME
+```
+
+
+### 조건문
+if(필드 조건1 OR 필드 조건2, 조건1결과값, 조건2결과값)
+
+```
+SELECT ANIMAL_ID, NAME,
+IF(SEX_UPON_INTAKE LIKE 'Neutered%' OR SEX_UPON_INTAKE LIKE'Spayed%' ,'O', 'X') AS '중성화'
+FROM ANIMAL_INS
+ORDER BY ANIMAL_ID
+```
+
+### DATETIME 
+DATE_FORMAT(필드, '%Y-%m-%d')
+
+```
+SELECT ANIMAL_ID, NAME, DATE_FORMAT(DATETIME, '%Y-%m-%d') AS '날짜'
+FROM ANIMAL_INS
+ORDER BY ANIMAL_ID
+```
