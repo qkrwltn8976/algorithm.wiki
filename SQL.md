@@ -1,0 +1,46 @@
+## 프로그래머스 SQL 
+
+### 중복 제거하기
+DISTINCT 필드명
+```
+SELECT COUNT(DISTINCT NAME)
+FROM ANIMAL_INS
+```
+
+### GROUP BY의 사용
+GROUP BY 필드명
+```
+SELECT ANIMAL_TYPE, COUNT(*)
+FROM ANIMAL_INS
+WHERE ANIMAL_TYPE IN("Cat", "Dog")
+GROUP BY ANIMAL_TYPE
+ORDER BY ANIMAL_TYPE
+```
+
+### 함수의 사용
+#### 1) HOUR()
+HOUR(DATETIME필드명)
+```
+SELECT HOUR(DATETIME) AS HOUR, COUNT(*)
+FROM ANIMAL_OUTS
+GROUP BY HOUR
+HAVING HOUR >= 9 AND HOUR <= 19
+ORDER BY HOUR
+```
+
+### 외부 변수의 사용
+
+SET @변수명 = 값;   
+퀴리문 밖에서의 대입 연산자 =   
+쿼리문 안에서의 대입 연산자 :=   
+
+입양 시각 구하기(2)
+```
+-- 변수 선언
+SET @HOUR_LIST  = -1;
+SELECT (@HOUR_LIST := @HOUR_LIST + 1) AS HOUR, (SELECT COUNT(*) FROM ANIMAL_OUTS WHERE HOUR(DATETIME) = @HOUR_LIST) AS COUNT
+FROM ANIMAL_OUTS
+WHERE @HOUR_LIST < 23
+```
+
+
