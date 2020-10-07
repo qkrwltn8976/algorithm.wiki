@@ -7,6 +7,16 @@ SELECT COUNT(DISTINCT NAME)
 FROM ANIMAL_INS
 ```
 
+### 상위 n개 레코드
+LIMIT 개수
+```
+SELECT NAME
+FROM ANIMAL_INS
+ORDER BY DATETIME
+LIMIT 1
+```
+
+
 ### GROUP BY의 사용
 GROUP BY 필드명
 ```
@@ -64,12 +74,12 @@ FROM ANIMAL_INS
 ```
 
 ### JOIN
-![](https://t1.daumcdn.net/cfile/tistory/26310B3458340C9F1C)   
+![](https://t1.daumcdn.net/cfile/tistory/26310B3458340C9F1C)      
 LEFT OUTER JOIN
 
 FROM 테이블명1 AS 별칭1   
 LEFT JOIN 테이블명2 AS 별칭2   
-ON 별칭1.필드 = 별칭2.필드   
+ON 별칭1.외래키 = 별칭2.외래키      
 
 ```
 SELECT O.ANIMAL_ID, O.NAME
@@ -80,12 +90,13 @@ WHERE I.ANIMAL_ID IS NULL
 ORDER BY O.ANIMAL_ID
 ```
 
-OUTER JOIN
-![](https://t1.daumcdn.net/cfile/tistory/2121D43658340EA733)
+OUTER JOIN   
+![](https://t1.daumcdn.net/cfile/tistory/2121D43658340EA733)   
+
 INNER JOIN   
 
-FROM 테이블명1 AS 별칭1, 테이블명2 AS 별칭2
-WHERE 별칭1.필드 = 별칭2.필드 (AND 조건...)
+FROM 테이블명1 AS 별칭1, 테이블명2 AS 별칭2   
+WHERE 별칭1.외래키 = 별칭2.외래키 (AND 조건...)   
 ```
 SELECT O.ANIMAL_ID, O.NAME
 FROM ANIMAL_OUTS AS O, ANIMAL_INS AS I
