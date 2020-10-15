@@ -162,6 +162,16 @@ SUBSTR(필드명, 시작인덱스, 길이)
 ```
 SELECT DISTINCT(CITY)
 FROM STATION
-WHERE SUBSTR(CITY 1, 1) NOT IN('a', 'e', 'i', 'o', 'u');
+WHERE SUBSTR(CITY, 1, 1) NOT IN('a', 'e', 'i', 'o', 'u');
 ```
 
+### 문자열 왼쪽 오른쪽 글자
+
+LEFT(필드명, 인덱스)   
+RIGHT(필드명, 인덱스)
+```
+SELECT DISTINCT(CITY)
+FROM STATION
+WHERE LEFT(CITY, 1) NOT IN('a', 'e', 'i', 'o', 'u') OR 
+RIGHT(CITY,  1) NOT IN('a', 'e', 'i', 'o', 'u');
+```
