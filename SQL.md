@@ -135,3 +135,33 @@ SELECT ANIMAL_ID, NAME, DATE_FORMAT(DATETIME, '%Y-%m-%d') AS '날짜'
 FROM ANIMAL_INS
 ORDER BY ANIMAL_ID
 ```
+
+### 반올림, 올림, 내림
+반올림 ROUND()   
+내림 FLOOR()   
+올림 CEILING()   
+
+```
+SELECT CO.CONTINENT, FLOOR(AVG(CI.POPULATION))
+FROM COUNTRY AS CO, CITY AS CI
+WHERE CO.CODE = CI.COUNTRYCODE
+GROUP BY CO.CONTINENT;
+```
+
+### 별찍기
+
+```
+SET @i = 21;
+SELECT REPEAT("* ", @i:=@i-1) 
+FROM INFORMATION_SCHEMA.TABLES;
+```
+
+### 문자열 자르기
+
+SUBSTR(필드명, 시작인덱스, 길이)   
+```
+SELECT DISTINCT(CITY)
+FROM STATION
+WHERE SUBSTR(CITY 1, 1) NOT IN('a', 'e', 'i', 'o', 'u');
+```
+
